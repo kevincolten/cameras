@@ -128,8 +128,8 @@ footer a{color:inherit}
 <div class="wrap">
 <header>
   <div>
-    <p class="eyebrow">Pen FT · ME Super · Q-S1 · GH5 · Beaulieu 4008 · 5008 S</p>
-    <h1>Six cameras, <span id="total">423</span> real photos and films.</h1>
+    <p class="eyebrow">Pen FT · Pen EE · ME Super · Q-S1 · GH5 · Beaulieu 4008 · 5008 S</p>
+    <h1>Seven cameras, <span id="total">423</span> real photos and films.</h1>
   </div>
   <p class="intro">Every photo and video was shot on one of these cameras and posted to Flickr or Vimeo, labeled with the <strong>lens</strong> and <strong>film</strong> its photographer listed. Pick a camera, a lens, a filter, a kind of shot, a film stock or videos only, and switch on the <strong>rule-of-thirds grid</strong> to see how each frame is put together.</p>
 </header>
@@ -143,6 +143,16 @@ footer a{color:inherit}
       <span class="cnote">Splits each 35mm frame in half: <strong>72 shots on a 36 roll</strong>, vertical by default, and negatives that come out in pairs.</span>
       <span class="cn" data-cn="penft"></span>
       <span class="credit">Camera photo: daveelmore</span>
+    </span>
+  </button>
+  <button type="button" class="cam" data-cam="penee" id="cam-penee">
+    <img src="https://wsrv.nl/?url=live.staticflickr.com/65535/49380847738_ed86753524_b.jpg&w=1200&h=1200&fit=inside&q=82" width="1024" height="678" alt="Olympus Pen EE half-frame camera next to a roll of film and a notebook on a dark table">
+    <span class="cbody">
+      <span class="cname">Olympus Pen EE</span>
+      <span class="cspec">1961 · HALF-FRAME POINT-AND-SHOOT · FIXED 28MM F/3.5</span>
+      <span class="cnote">The selenium ring around the lens sets exposure by itself, and a red flag pops up and locks the shutter when it's too dark. Fixed focus, so nothing to set. <strong>The one you own.</strong> EE-2, EE-3 and the faster EE-S are included and labeled.</span>
+      <span class="cn" data-cn="penee"></span>
+      <span class="credit">Camera photo: mfophotos</span>
     </span>
   </button>
   <button type="button" class="cam" data-cam="mesuper" id="cam-mesuper">
@@ -217,13 +227,13 @@ footer a{color:inherit}
 
 <section id="pairs-sec">
   <h2>Two in one frame</h2>
-  <p class="sub">Pen FT only. Both halves scanned together, the way they sit on the negative. With the grid on, each half gets its own thirds.</p>
+  <p class="sub">Pen FT and Pen EE only. Both halves scanned together, the way they sit on the negative. With the grid on, each half gets its own thirds.</p>
   <div class="pairs" id="pairs"></div>
 </section>
 
 <section id="singles-sec">
   <h2>Single frames</h2>
-  <p class="sub">One picture per frame. Pen FT frames are vertical unless the camera was turned sideways; the other cameras are horizontal unless turned the other way.</p>
+  <p class="sub">One picture per frame. Pen FT and Pen EE frames are vertical unless the camera was turned sideways; the other cameras are horizontal unless turned the other way.</p>
   <div class="singles" id="singles"></div>
   <h3 class="sideways-h" id="sideways-h">Horizontal</h3>
   <div class="wides" id="wides"></div>
@@ -259,19 +269,23 @@ footer a{color:inherit}
 <script src="data/photos-1.js"></script>
 <script src="data/photos-2.js"></script>
 <script src="data/photos-3.js"></script>
+<script src="data/photos-penee.js"></script>
 <script src="data/extra-videos.js"></script>
 <script src="data/filters.js"></script>
 <script>
 const PHOTOS = window.PHOTOS.concat(window.EXTRA||[], window.FILTERS||[]);
 PHOTOS.forEach(p=>{ if (p.cam==='beaulieu' && /5008/.test(p.body)){ p.cam='b5008'; if(!['optivaron','anamorphic'].includes(p.lg)) p.lg='other'; p.lk='b5008:'+p.lg; } });
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const CAMS = [['penft','Pen FT'],['mesuper','ME Super'],['q','Q-S1'],['gh5','GH5'],['beaulieu','4008'],['b5008','5008 S'],['other','Other cameras']];
+const CAMS = [['penft','Pen FT'],['penee','Pen EE'],['mesuper','ME Super'],['q','Q-S1'],['gh5','GH5'],['beaulieu','4008'],['b5008','5008 S'],['other','Other cameras']];
 const LENSES = {
   penft: [
     ['38','38mm','F.Zuiko 38mm f/1.8','The standard kit lens. Common and cheap, sharp from about f/4. The 38mm f/3.5 macro is grouped here too.'],
     ['40','40mm','G.Zuiko 40mm f/1.4','The usual upgrade. A stop faster and crisper wide open, still easy to find.'],
     ['42','42mm','H.Zuiko 42mm f/1.2','The rare one. Heavier, soft and glowy wide open, priced like a collector piece. On half frame, f/1.2 blurs about like f/1.8 on full frame.'],
     ['other','Other or not listed','Other or not listed','Wides, teles, and photos where the lens wasn’t named.']],
+  penee: [
+    ['28','28mm f/3.5','D.Zuiko 28mm f/3.5 (fixed focus)','The lens on your EE, and on the EE-2 and EE-3. Frames about like a 40mm on full frame, and the meter picks the aperture.','yours'],
+    ['30','30mm f/2.8','D.Zuiko 30mm f/2.8 (EE-S, EES-2)','The faster sibling, with a three-zone focus ring. Two-thirds of a stop more light and a little separation up close. About a 43mm.']],
   mesuper: [
     ['50f17','50mm f/1.7','SMC Pentax-M 50mm f/1.7','Sharp, small and cheap, and it adapts to the GH5. Pentax-A 50mm f/1.7 shots are grouped here too.','yours'],
     ['50f14','50mm f/1.4','SMC Pentax-M 50mm f/1.4','Two-thirds of a stop faster and a bit bigger. Helps in dim light; stopped down it looks much like the f/1.7.'],
@@ -357,7 +371,7 @@ function lensCards(){
     row.innerHTML = ''; row.hidden = true; return;
   }
   row.hidden = false;
-  sub.textContent = {penft:'All three fast lenses frame about like a 55 to 60mm on regular 35mm. Tap a lens to see only its photos.', mesuper:'Full-frame 35mm, so focal lengths mean what they say. Tap a lens to see only its photos.', gh5:'Micro Four Thirds crops 2x; your Lens Turbo II takes that back to about 1.4x and adds a stop. Equivalents below are full-frame. Tap a lens to filter.', beaulieu:'Super 8 crops about 6x against full frame, so blur comes from long lenses, wide apertures and, best of all, a DOF adapter. Tap a lens to filter.', other:'Filter examples from other cameras, used where nobody posted one from a camera above. Tap to filter.', b5008:'Same Super 8 frame and C-mount as the 4008, so the same lenses and tricks apply. Tap a lens to filter.', q:'The Q-S1 sensor crops about 4.6x, so equivalents below are for the Q-S1 and Q7. Tap a lens to see only its photos.'}[state.cam];
+  sub.textContent = {penft:'All three fast lenses frame about like a 55 to 60mm on regular 35mm. Tap a lens to see only its photos.', penee:'One fixed lens per body, so picking a lens here means picking which EE. Half frame crops about 1.4x. Tap a lens to filter.', mesuper:'Full-frame 35mm, so focal lengths mean what they say. Tap a lens to see only its photos.', gh5:'Micro Four Thirds crops 2x; your Lens Turbo II takes that back to about 1.4x and adds a stop. Equivalents below are full-frame. Tap a lens to filter.', beaulieu:'Super 8 crops about 6x against full frame, so blur comes from long lenses, wide apertures and, best of all, a DOF adapter. Tap a lens to filter.', other:'Filter examples from other cameras, used where nobody posted one from a camera above. Tap to filter.', b5008:'Same Super 8 frame and C-mount as the 4008, so the same lenses and tricks apply. Tap a lens to filter.', q:'The Q-S1 sensor crops about 4.6x, so equivalents below are for the Q-S1 and Q7. Tap a lens to see only its photos.'}[state.cam];
   row.innerHTML = LENSES[state.cam].map(([k,,name,note,yours]) => {
     const key = state.cam+':'+k, n = PHOTOS.filter(p=>p.lk===key).length;
     const badge = yours==='yours' ? '<span class="yours">You have this</span>' : yours==='want' ? '<span class="yours want">On your list</span>' : '';
